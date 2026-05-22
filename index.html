@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./assets/favicon_italy.png"">
+    <title>Gabi's Cakes - Pasticceria Italiana</title>
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pretoTartufo: '#1E1616',
+                        vinhoBorgonha: '#4A282E',
+                        rosaBallet: '#F3B2C3',
+                        ouroEnvelhecido: '#D4AF37',
+                    },
+                    fontFamily: {
+                        serifa: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Nosso estilo customizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-pretoTartufo/80 backdrop-blur-md sticky top-0 z-40 border-b border-ouroEnvelhecido/10 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-center md:text-left">
+                <h1 class="font-serifa text-2xl md:text-3xl font-bold text-rosaBallet tracking-wide">Gabi's Cakes</h1>
+                <p class="text-xs tracking-widest uppercase text-ouroEnvelhecido font-semibold">Pasticceria Italiana</p>
+            </div>
+            
+            <!-- Carrinho com Contador -->
+            <button onclick="toggleCarrinho()" class="relative p-2.5 bg-vinhoBorgonha text-rosaBallet rounded-full border border-ouroEnvelhecido/20 hover:scale-105 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-ouroEnvelhecido text-pretoTartufo text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="max-w-3xl mx-auto px-6 py-16 text-center">
+        <span class="text-xs font-bold tracking-widest text-ouroEnvelhecido uppercase bg-vinhoBorgonha border border-ouroEnvelhecido/20 px-4 py-1.5 rounded-full">Benvenuti</span>
+        <h2 class="font-serifa text-4xl md:text-6xl font-bold mt-6 mb-6 text-white tracking-tight">Un pezzetto di Italia nel tuo cuore</h2>
+        <p class="text-sm md:text-base text-white/70 leading-relaxed">
+            Doces artesanais intensos feitos com o mistério das receitas tradicionais italianas e o toque dramático da alta confeitaria. Descubra o lado audacioso do açúcar.
+        </p>
+    </section>
+
+    <!-- CARDÁPIO / MENU -->
+    <main class="max-w-6xl mx-auto px-6 pb-24 flex-grow w-full">
+        <!-- Filtros -->
+        <div class="flex justify-center gap-3 mb-12 overflow-x-auto pb-2">
+            <button onclick="filtrarMenu('todos')" class="filter-btn bg-rosaBallet text-pretoTartufo px-6 py-2.5 rounded-full text-sm font-semibold shadow-md hover:opacity-90 transition-opacity">Todos</button>
+            <button onclick="filtrarMenu('classicos')" class="filter-btn bg-vinhoBorgonha border border-ouroEnvelhecido/20 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-opacity-80 transition-colors">Clássicos</button>
+            <button onclick="filtrarMenu('bolos')" class="filter-btn bg-vinhoBorgonha border border-ouroEnvelhecido/20 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-opacity-80 transition-colors">I Nostri Torte</button>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </main>
+
+    <!-- CARRINHO LATERAL (SLIDE-OVER) -->
+    <div id="carrinho-lateral" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-pretoTartufo/60 backdrop-blur-sm transition-opacity" onclick="toggleCarrinho()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-pretoTartufo border-l border-ouroEnvelhecido/10 flex flex-col shadow-2xl text-white">
+                <div class="p-6 border-b border-vinhoBorgonha flex justify-between items-center">
+                    <h3 class="font-serifa text-xl font-bold text-rosaBallet">Il Mio Carrello</h3>
+                    <button onclick="toggleCarrinho()" class="text-white/60 hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                
+                <!-- Lista de Itens -->
+                <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+                <!-- Footer do Carrinho -->
+                <div class="p-6 border-t border-vinhoBorgonha bg-vinhoBorgonha/20">
+                    <div class="flex justify-between text-base font-semibold mb-4">
+                        <p class="text-white/80">Total Estimado</p>
+                        <p id="cart-total" class="text-ouroEnvelhecido">R$ 0,00</p>
+                    </div>
+                    <button onclick="limparCarrinho()" class="w-full bg-rosaBallet text-pretoTartufo py-3 rounded-xl font-semibold shadow-md hover:bg-opacity-90 transition-all uppercase tracking-wider text-xs">
+                        Finalizar Pedido (Simulação)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-vinhoBorgonha text-white/80 text-center py-8 text-xs border-t border-ouroEnvelhecido/10">
+        <p class="font-serifa italic mb-1 text-rosaBallet">Gabi's Cakes © 2026</p>
+        <p class="text-white/40 tracking-widest uppercase text-[10px]">Fatto con amore e mistero per te</p>
+    </footer>
+
+    <!-- Nossa Lógica JS -->
+    <script src="app.js"></script>
+</body>
+</html>
