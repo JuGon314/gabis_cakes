@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "idCategoria": "classicos",
+        "nome": "Tiramisù della Nonna",
+        "descricao": "Camadas intensas de biscoito champagne banhadas em café espresso forte e creme mascarpone aveludado.",
+        "preco": 24.90,
+        "imagem": "assets/tiramisu.jpg"
+    },
+    {
+        "id": 2,
+        "idCategoria": "classicos",
+        "nome": "Cannoli di Venezia",
+        "descricao": "Massa escura crocante recheada com creme de ricota doce artesanal, raspas de chocolate amargo e pistache.",
+        "preco": 18.50,
+        "imagem": "assets/cannoli.jpg"
+    },
+    {
+        "id": 3,
+        "idCategoria": "bolos",
+        "nome": "Torta Amore Mio",
+        "descricao": "Bolo alto majestoso, massa de baunilha preta com calda de frutas vermelhas silvestres e infusão de licor.",
+        "preco": 89.00,
+        "imagem": "assets/torta_amore.jpg"
+    },
+    {
+        "id": 4,
+        "idCategoria": "classicos",
+        "nome": "Cornetto Noturno",
+        "descricao": "O autêntico folhado italiano em uma versão dourada recheada com creme denso de cacau e avelã.",
+        "preco": 14.00,
+        "imagem": "assets/cornetto.jpg"
+    },
+    {
+        "id": 5,
+        "idCategoria": "bolos",
+        "nome": "Torta Reale Cioccolato",
+        "descricao": "Mini bolo denso de chocolate belga espatulado com ganache vinho-borgonha e detalhes em pó de ouro.",
+        "preco": 120.00,
+        "imagem": "assets/torta_reale.jpg"
+    }
+]
